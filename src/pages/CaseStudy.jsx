@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getProject, projects } from '../data/projects.js'
-import { mailto, profile } from '../data/site.js'
+import { mailto } from '../data/site.js'
+import { headFor } from '../seo.js'
 import WorkflowDiagram from '../components/WorkflowDiagram.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import NotFound from './NotFound.jsx'
@@ -33,8 +34,8 @@ export default function CaseStudy() {
   const project = getProject(slug)
 
   useEffect(() => {
-    if (project) document.title = `${project.title}: ${project.kicker} | ${profile.name}`
-  }, [project])
+    document.title = headFor(`/work/${slug}`).title
+  }, [slug])
 
   if (!project) return <NotFound />
 

@@ -5,11 +5,11 @@ import Services from '../components/Services.jsx'
 import Process from '../components/Process.jsx'
 import About from '../components/About.jsx'
 import Contact from '../components/Contact.jsx'
-import { profile } from '../data/site.js'
+import { headFor } from '../seo.js'
 
 export default function Home() {
   useEffect(() => {
-    document.title = `${profile.name} | ${profile.role}`
+    document.title = headFor('/').title
   }, [])
 
   return (

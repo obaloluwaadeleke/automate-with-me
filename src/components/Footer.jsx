@@ -4,7 +4,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-dim sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>
+        <p suppressHydrationWarning>
           © {new Date().getFullYear()} {profile.name} · {profile.location}
         </p>
         <ul className="flex gap-5">

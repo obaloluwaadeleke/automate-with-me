@@ -1,6 +1,12 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { headFor } from '../seo.js'
 
 export default function NotFound() {
+  useEffect(() => {
+    document.title = headFor('/404').title
+  }, [])
+
   return (
     <section className="mx-auto grid min-h-[70vh] max-w-xl place-content-center px-4 text-center">
       <p className="font-mono text-sm text-amber">404 · route not found</p>
