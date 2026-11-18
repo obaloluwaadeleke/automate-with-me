@@ -75,7 +75,21 @@ export default function CaseStudy() {
         <WorkflowDiagram flow={project.flow} title={`${project.slug}.workflow`} />
       </div>
 
-      {project.image && (
+      {project.gallery ? (
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {project.gallery.map((shot) => (
+            <figure key={shot.src} className={shot.phone ? 'md:row-span-2' : ''} data-reveal>
+              <img
+                src={shot.src}
+                alt={shot.alt}
+                className={`w-full rounded-2xl border border-line ${shot.phone ? 'mx-auto max-w-sm' : ''}`}
+                loading="lazy"
+              />
+              <figcaption className="mt-3 font-mono text-xs text-muted">{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : project.image && (
         <img
           src={project.image}
           alt={`${project.title} interface`}

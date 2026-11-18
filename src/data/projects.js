@@ -1,8 +1,52 @@
 // Each project becomes a card on the home page and a case study at /work/:slug.
 // `flow` drives the workflow diagram. Node kinds: trigger | ai | logic | data | action.
 // A node with `branches` renders as a decision with labelled outcomes.
+// Optional `gallery` (case study only): [{ src, alt, caption, phone? }]; `phone` marks a tall mobile screenshot.
 
 export const projects = [
+  {
+    slug: 'booking-invoice',
+    title: 'Booking & Invoice System',
+    kicker: 'Private booking links, automatic emails, one-tap invoices',
+    summary:
+      'A booking system for Acmes Media’s event photography. Each client gets a private booking link, gets a branded email within seconds of asking, and gets a prefilled invoice one tap after the date is confirmed.',
+    image: '/images/booking/bookings-list.webp',
+    status: 'Live',
+    links: {},
+    stack: ['React', 'Supabase', 'Postgres triggers', 'Make', 'Resend', 'Webhooks'],
+    flow: [
+      { kind: 'trigger', label: 'Client submits', note: 'Private link, booking or enquiry' },
+      { kind: 'data', label: 'Supabase', note: 'Token-checked, rate-limited insert' },
+      { kind: 'action', label: 'DB trigger', note: 'Posts event to Make webhook' },
+      { kind: 'logic', label: 'Make router', branches: ['Received → client + owner emails', 'Confirmed → date confirmed + deposit', 'Declined → polite decline'] },
+      { kind: 'action', label: 'Resend email', note: 'Branded email to the client' },
+      { kind: 'data', label: 'Create invoice', note: 'Prefilled from the booking' },
+    ],
+    gallery: [
+      { src: '/images/booking/booking-page.webp', alt: 'Mobile view of a private booking page with a gold and black design, a booking request toggle and the Bronze package card.', caption: 'The private booking page a client opens on their phone.', phone: true },
+      { src: '/images/booking/client-email.webp', alt: 'A confirmation email from Acmes Media with the reference, event, date, venue, package and estimate, and a note that nothing is charged yet.', caption: 'The email the client receives seconds after sending a request.' },
+      { src: '/images/booking/bookings-list.webp', alt: 'Bookings dashboard showing three client requests with status badges, dates, packages and price estimates.', caption: 'Where requests land, with their status.' },
+      { src: '/images/booking/enquiry-detail.webp', alt: 'A confirmed enquiry with client details and buttons to create an invoice, add to Google Calendar, WhatsApp or email the client.', caption: 'A confirmed enquiry, one tap from an invoice.' },
+      { src: '/images/booking/invoice-prefilled.webp', alt: 'A new invoice prefilled with the client’s name, email, phone and event details beside a live invoice preview with a payment QR code.', caption: 'The invoice, prefilled from the booking, with a live preview.' },
+    ],
+    problem:
+      'I accepted a client’s enquiry and nothing happened: no email, no invoice. The client was left waiting, not because anyone was slow but because every step after the enquiry was manual.',
+    built: [
+      'A private booking page per client, created from the admin app and shared by WhatsApp or email. Clients see the rate card, a live estimate with the 70% deposit, and choose between a booking request and a plain enquiry.',
+      'A Postgres trigger in Supabase that posts every new request, and every Confirm or Decline, to a Make webhook.',
+      'One Make scenario with a seven-route router that sends the matching branded email through Resend from hello@acmesmedia.com, plus an alert to the owner for every new request.',
+      'A Bookings dashboard where each request can be confirmed, declined, added to Google Calendar, or turned into a deposit invoice with the client, event and date already filled in.',
+    ],
+    reliability: [
+      'The public page never reads tables directly. It calls two token-checked functions, and a revoked or expired link stops working immediately.',
+      'Submissions are size-checked and limited to five per link per hour.',
+      'If the webhook fails, the booking still saves and the status still changes. The failure is logged and never reaches the client.',
+      'Anything a client types is HTML-escaped in the database before it is sent to the email templates.',
+      'Confirming a booking blocks that date for other clients.',
+    ],
+    outcome:
+      'Every client hears back within seconds of asking, and gets a clear answer when the date is confirmed or declined. The invoice is one tap away instead of a retyping job.',
+  },
   {
     slug: 'expense-iq',
     title: 'ExpenseIQ',
