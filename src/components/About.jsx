@@ -1,4 +1,4 @@
-import { certification, skills } from '../data/site.js'
+import { certification, profile, skills } from '../data/site.js'
 import SectionHeader from './SectionHeader.jsx'
 
 const timeline = [
@@ -11,7 +11,7 @@ function CertCard() {
   const { title, issuer, year, credentialId, url } = certification
   const meta = [issuer, year].filter(Boolean).join(' · ')
   return (
-    <div data-reveal className="flex items-start gap-4 rounded-2xl border border-signal/30 bg-signal/[0.06] p-5">
+    <div data-reveal className="flex items-start gap-4 glass rounded-2xl border-signal/30 p-5">
       <span className="grid size-10 shrink-0 place-items-center rounded-full bg-signal text-ink" aria-hidden>
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z" />
@@ -39,7 +39,7 @@ function CertCard() {
 
 export default function About() {
   return (
-    <section id="about" className="border-y border-line bg-panel/40">
+    <section id="about" className="border-t border-line">
       <div className="mx-auto grid max-w-6xl gap-16 px-4 py-24 sm:px-6 lg:grid-cols-2">
         <div>
           <SectionHeader eyebrow="About" title="Ten years of client work. Certified in automation." />
@@ -59,11 +59,22 @@ export default function About() {
               client's vague request into a defined process, which is most of the work in automation.
             </p>
           </div>
+          <picture className="glass mt-10 block w-full max-w-sm rounded-3xl p-2.5">
+            <source srcSet={profile.photo} type="image/webp" />
+            <img
+              src={profile.photoFallback}
+              alt={`Portrait of ${profile.name}`}
+              width="800"
+              height="1000"
+              loading="lazy"
+              className="aspect-[4/5] w-full rounded-2xl object-cover"
+            />
+          </picture>
         </div>
 
-        <div className="space-y-12">
+        <div className="space-y-6">
           <CertCard />
-          <ol className="space-y-6" data-reveal>
+          <ol className="glass space-y-6 rounded-2xl p-6" data-reveal>
             {timeline.map((t) => (
               <li key={t.what + t.where} className="grid gap-1 border-l border-line pl-5 sm:grid-cols-[7rem_1fr] sm:gap-4">
                 <span className="font-mono text-xs text-dim sm:pt-1">{t.when}</span>
@@ -77,7 +88,7 @@ export default function About() {
             ))}
           </ol>
 
-          <div data-reveal>
+          <div className="glass rounded-2xl p-6" data-reveal>
             <h3 className="mb-5 font-mono text-xs uppercase tracking-[0.18em] text-signal">Toolkit</h3>
             <dl className="space-y-4">
               {skills.map((g) => (
@@ -85,7 +96,7 @@ export default function About() {
                   <dt className="text-sm text-dim sm:pt-1">{g.group}</dt>
                   <dd className="flex flex-wrap gap-1.5">
                     {g.items.map((s) => (
-                      <span key={s} className="rounded-full border border-line px-2.5 py-1 text-xs">
+                      <span key={s} className="glass-soft rounded-full px-2.5 py-1 text-xs">
                         {s}
                       </span>
                     ))}

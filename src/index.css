@@ -7,7 +7,7 @@
   --color-line: #262925;
   --color-fg: #ecebe6;
   --color-muted: #9a9c95;
-  --color-dim: #6b6e68;
+  --color-dim: #868981;
   --color-signal: #b8f25c;
   --color-amber: #f2a65a;
   --color-violet: #a99bf5;
@@ -19,6 +19,7 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
@@ -29,6 +30,12 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+/* The open dropdown list is drawn by the system, so give it a solid background. */
+option {
+  background: var(--color-panel);
+  color: var(--color-fg);
 }
 
 ::selection {
@@ -42,13 +49,81 @@ body {
   border-radius: 4px;
 }
 
-/* faint grid that reads as an ops console, not decoration */
-.grid-bg {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 100%);
+/* Soft light fixed behind every page. It is what the glass panels blur as they scroll over it. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42rem 34rem at 4% 28%, rgb(184 242 92 / 0.13), transparent 70%),
+    radial-gradient(ellipse 46rem 38rem at 98% 62%, rgb(124 196 245 / 0.1), transparent 70%),
+    radial-gradient(ellipse 40rem 26rem at 48% 104%, rgb(184 242 92 / 0.11), transparent 70%);
+}
+
+/* The hero's isometric floor grid, continued down the page. */
+.iso-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48'%3E%3Cpath d='M0 24L42 0L84 24M0 24L42 48L84 24' fill='none' stroke='%23fff' stroke-opacity='.055' stroke-width='.8'/%3E%3C/svg%3E");
+}
+
+/* Frosted glass. .glass is for panels; .glass-soft is for what sits on them (fields, chips,
+   buttons, nested boxes) and leaves out the blur, which would cost a repaint for nothing. */
+@layer components {
+  .glass {
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-top-color: rgb(255 255 255 / 0.26);
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / 0.13) 0%, rgb(255 255 255 / 0.045) 45%, rgb(255 255 255 / 0.025) 100%),
+      rgb(18 20 18 / 0.42);
+    box-shadow:
+      0 18px 40px -18px rgb(0 0 0 / 0.8),
+      inset 0 1px 0 rgb(255 255 255 / 0.12);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+  }
+
+  a.glass,
+  .glass-link {
+    transition: border-color 300ms ease, box-shadow 300ms ease;
+  }
+
+  a.glass:hover,
+  .glass-link:hover {
+    border-color: rgb(184 242 92 / 0.5);
+    box-shadow:
+      0 18px 42px -16px rgb(184 242 92 / 0.28),
+      inset 0 1px 0 rgb(255 255 255 / 0.18);
+  }
+
+  .glass-soft {
+    border: 1px solid rgb(255 255 255 / 0.13);
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
+  }
+
+  /* the words an AI step picks out of a message */
+  .bento-mark {
+    border-radius: 0.3em;
+    background: rgb(184 242 92 / 0.16);
+    padding: 0.1em 0.3em;
+    color: var(--color-signal);
+  }
+
+  .glass-bar {
+    border-color: rgb(255 255 255 / 0.1);
+    background: linear-gradient(rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.02)), rgb(10 11 10 / 0.84);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    backdrop-filter: blur(18px) saturate(170%);
+  }
+
+  /* Solid panels for people who ask for less transparency. */
+  @media (prefers-reduced-transparency: reduce) {
+    .glass,
+    .glass-bar {
+      background: var(--color-panel);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
 }
 
 /* Reveal: content is visible by default; JS opts sections into the animation. */
@@ -60,15 +135,6 @@ body {
 .js-reveal [data-reveal].is-in {
   opacity: 1;
   transform: none;
-}
-
-/* run-log lines tick in on load */
-@keyframes log-in {
-  from { opacity: 0; transform: translateX(-6px); }
-  to { opacity: 1; transform: none; }
-}
-.log-line {
-  animation: log-in 0.4s ease both;
 }
 
 @keyframes pulse-dot {
@@ -101,7 +167,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .log-line, .pulse-dot, .packet, .packet-y { animation: none; }
+  .pulse-dot, .packet, .packet-y { animation: none; }
   .packet, .packet-y { display: none; }
   .js-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
 }

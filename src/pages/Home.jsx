@@ -15,11 +15,13 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <About />
-      <Work />
-      <Services />
-      <Process />
-      <Contact />
+      <div className="iso-grid">
+        <About />
+        <Work />
+        <Services />
+        <Process />
+        <Contact />
+      </div>
     </>
   )
 }

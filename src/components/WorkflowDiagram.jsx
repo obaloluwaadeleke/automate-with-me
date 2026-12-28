@@ -21,7 +21,7 @@ function Connector({ index }) {
 function Node({ node, step }) {
   const k = kinds[node.kind] ?? kinds.action
   return (
-    <li className="w-full rounded-xl border border-line bg-panel p-4 md:w-auto md:min-w-32 md:flex-1 md:basis-0 md:p-3.5">
+    <li className="glass-soft w-full rounded-xl p-4 md:w-auto md:min-w-32 md:flex-1 md:basis-0 md:p-3.5">
       <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider">
         <span className={`flex items-center gap-1.5 ${k.text}`}>
           <span className={`size-1.5 rounded-full ${k.dot}`} aria-hidden />
@@ -44,7 +44,7 @@ function Node({ node, step }) {
 
 export default function WorkflowDiagram({ flow, title }) {
   return (
-    <figure className="rounded-2xl border border-line bg-ink p-4 sm:p-6">
+    <figure className="glass rounded-2xl p-4 sm:p-6">
       <figcaption className="mb-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-dim">
         <span>{title}</span>
         <span className="flex flex-wrap gap-3">

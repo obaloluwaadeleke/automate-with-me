@@ -14,12 +14,12 @@ const nodeTone = {
 // Compact pipeline preview for projects without a screenshot.
 function FlowStrip({ flow }) {
   return (
-    <div className="grid h-full min-h-48 place-items-center bg-panel-2 p-6">
+    <div className="grid h-full min-h-48 place-items-center bg-white/[0.02] p-6">
       <ol className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2 font-mono text-[11px]">
         {flow.map((n, i) => (
           <li key={n.label} className="flex items-center gap-1.5">
             {i > 0 && <span className="text-dim" aria-hidden>→</span>}
-            <span className={`rounded-md border bg-ink px-2 py-1 ${nodeTone[n.kind]}`}>{n.label}</span>
+            <span className={`rounded-md border bg-ink/60 px-2 py-1 ${nodeTone[n.kind]}`}>{n.label}</span>
           </li>
         ))}
       </ol>
@@ -31,7 +31,7 @@ function ProjectCard({ project, featured }) {
   return (
     <article
       data-reveal
-      className={`group relative overflow-hidden rounded-2xl border border-line bg-panel transition hover:border-dim ${
+      className={`group relative overflow-hidden glass glass-link rounded-2xl ${
         featured ? 'lg:col-span-2 lg:grid lg:grid-cols-2' : ''
       }`}
     >
@@ -62,7 +62,7 @@ function ProjectCard({ project, featured }) {
         <p className="mt-3 leading-relaxed text-muted">{project.summary}</p>
         <ul className="mt-5 flex flex-wrap gap-1.5">
           {project.stack.map((s) => (
-            <li key={s} className="rounded-full border border-line px-2.5 py-1 text-xs text-muted">
+            <li key={s} className="glass-soft rounded-full px-2.5 py-1 text-xs text-muted">
               {s}
             </li>
           ))}

@@ -51,26 +51,31 @@ export const stats = [
 export const services = [
   {
     title: 'AI document & data processing',
+    visual: 'extract',
     body: 'Classify, summarise and extract from emails, files and forms, then return clean structured JSON your other tools can use.',
     tags: ['Classification', 'Summarisation', 'Extraction'],
   },
   {
     title: 'Lead capture & routing',
+    visual: 'routing',
     body: 'Capture enquiries, tag them by service or value, and route each one to the right person or follow-up sequence automatically.',
     tags: ['Airtable', 'CRM', 'Follow-ups'],
   },
   {
     title: 'Approval workflows & internal tools',
+    visual: 'approval',
     body: 'Submission forms, threshold rules and approval queues, so managers decide and the workflow handles the admin.',
     tags: ['Thresholds', 'Queues', 'Audit trail'],
   },
   {
     title: 'Integrations & API glue',
+    visual: 'apps',
     body: 'Connect apps that don’t talk to each other through REST APIs and webhooks, with authentication and data mapping set up correctly.',
     tags: ['REST', 'Webhooks', 'OAuth2'],
   },
   {
     title: 'Workflow rescue',
+    visual: 'rescue',
     body: 'An existing automation is failing, duplicating or quietly dropping data. I trace the requests, fix the mapping and add the checks it was missing.',
     tags: ['Debugging', 'Validation', 'Monitoring'],
   },
@@ -80,21 +85,25 @@ export const process = [
   {
     step: '01',
     title: 'Map',
+    visual: 'mapping',
     body: 'We walk through the process as it runs today, covering inputs, decisions, owners and edge cases, before any tool is chosen.',
   },
   {
     step: '02',
     title: 'Build',
+    visual: 'tools',
     body: 'I build the workflow in Make, n8n or Zapier, with AI steps only where they beat plain logic.',
   },
   {
     step: '03',
     title: 'Break it on purpose',
+    visual: 'tests',
     body: 'I test it with bad input, missing fields, API errors and duplicates. Each failure path gets a fallback or a human-review step.',
   },
   {
     step: '04',
     title: 'Hand over',
+    visual: 'handover',
     body: 'You get written documentation of the logic, credentials, dependencies and what to do when something alerts.',
   },
 ]

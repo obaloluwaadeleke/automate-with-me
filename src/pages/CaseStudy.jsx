@@ -9,7 +9,7 @@ import NotFound from './NotFound.jsx'
 
 function Block({ label, children }) {
   return (
-    <section className="grid gap-4 border-t border-line py-10 md:grid-cols-[12rem_1fr] md:gap-10" data-reveal>
+    <section className="grid gap-4 border-t border-line py-10 first:border-t-0 md:grid-cols-[12rem_1fr] md:gap-10" data-reveal>
       <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-signal">{label}</h2>
       <div className="text-lg leading-relaxed text-muted">{children}</div>
     </section>
@@ -43,6 +43,7 @@ export default function CaseStudy() {
   const next = projects[(index + 1) % projects.length]
 
   return (
+    <div className="iso-grid">
     <article className="mx-auto max-w-6xl px-4 pt-28 pb-20 sm:px-6 sm:pt-36">
       <Link to="/#work" className="font-mono text-sm text-muted hover:text-fg">
         ← All builds
@@ -63,7 +64,7 @@ export default function CaseStudy() {
               </a>
             )}
             {project.links.code && (
-              <a href={project.links.code} target="_blank" rel="noreferrer" className="rounded-full border border-line px-5 py-2.5 font-medium hover:border-muted">
+              <a href={project.links.code} target="_blank" rel="noreferrer" className="glass rounded-full px-5 py-2.5 font-medium">
                 View code ↗
               </a>
             )}
@@ -82,7 +83,7 @@ export default function CaseStudy() {
               <img
                 src={shot.src}
                 alt={shot.alt}
-                className={`w-full rounded-2xl border border-line ${shot.phone ? 'mx-auto max-w-sm' : ''}`}
+                className={`glass w-full rounded-3xl p-2 ${shot.phone ? 'mx-auto max-w-sm' : ''}`}
                 loading="lazy"
               />
               <figcaption className="mt-3 font-mono text-xs text-muted">{shot.caption}</figcaption>
@@ -95,12 +96,12 @@ export default function CaseStudy() {
           alt={`${project.title} interface`}
           width="800"
           height="600"
-          className="mt-8 w-full rounded-2xl border border-line"
+          className="glass mt-8 w-full rounded-3xl p-2"
           loading="lazy"
         />
       )}
 
-      <div className="mt-16">
+      <div className="glass mt-16 rounded-2xl px-6 sm:px-8">
         <Block label="The problem">
           <p>{project.problem}</p>
         </Block>
@@ -116,24 +117,25 @@ export default function CaseStudy() {
         <Block label="Stack">
           <ul className="flex flex-wrap gap-2">
             {project.stack.map((s) => (
-              <li key={s} className="rounded-full border border-line px-3 py-1 text-sm">{s}</li>
+              <li key={s} className="glass-soft rounded-full px-3 py-1 text-sm">{s}</li>
             ))}
           </ul>
         </Block>
       </div>
 
       <footer className="mt-10 grid gap-4 md:grid-cols-2">
-        <a href={mailto(`Something like ${project.title}`)} className="rounded-2xl border border-line bg-panel p-7 transition hover:border-dim">
+        <a href={mailto(`Something like ${project.title}`)} className="glass rounded-2xl p-7">
           <p className="font-mono text-xs text-muted">Want something similar?</p>
           <p className="mt-2 text-2xl font-semibold tracking-tight text-signal">Let's talk about your workflow →</p>
         </a>
         {next !== project && (
-          <Link to={`/work/${next.slug}`} className="rounded-2xl border border-line bg-panel p-7 transition hover:border-dim">
+          <Link to={`/work/${next.slug}`} className="glass rounded-2xl p-7">
             <p className="font-mono text-xs text-muted">Next build</p>
             <p className="mt-2 text-2xl font-semibold tracking-tight">{next.title} →</p>
           </Link>
         )}
       </footer>
     </article>
+    </div>
   )
 }

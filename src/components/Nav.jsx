@@ -27,7 +27,7 @@ export default function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        scrolled || open ? 'bg-ink/85 backdrop-blur-md border-b border-line' : 'border-b border-transparent'
+        open ? 'border-b border-line bg-ink/95' : scrolled ? 'glass-bar border-b' : 'border-b border-transparent'
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -55,7 +55,7 @@ export default function Nav() {
           </a>
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-full border border-line md:hidden"
+            className="grid size-10 place-items-center glass-soft rounded-full md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}

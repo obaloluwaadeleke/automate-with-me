@@ -1,0 +1,154 @@
+/* Styles for the hero's core visual, scoped by the n3- prefix. */
+
+/* A faint light behind the core, so the dark plates lift off the page. */
+.n3-halo {
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgb(184 242 92 / 0.09), rgb(184 242 92 / 0));
+}
+
+/* The floor grid runs under the whole hero: clearest beneath the visual and along the bottom,
+   dissolving toward the top left so the headline sits on a clean page. */
+.n3-floor,
+.n3-floor-lit {
+  --n3-floor-area: radial-gradient(ellipse 75% 80% at 72% 70%, #000 20%, transparent 100%);
+
+  /* The lines also dissolve into the right edge and the bottom of the hero instead of stopping. */
+  --n3-floor-edges:
+    linear-gradient(to left, transparent 0%, #000 22%), linear-gradient(to top, transparent 0%, #000 28%);
+
+  -webkit-mask-image: var(--n3-floor-area), var(--n3-floor-edges);
+  mask-image: var(--n3-floor-area), var(--n3-floor-edges);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.n3-floor {
+  opacity: 0.35;
+}
+
+/* The spotlight: a soft round window onto an lime copy of the grid. Both move by transform
+   only (see HeroFloor), so following the cursor costs no repaints. */
+.n3-floor-spot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  will-change: transform, opacity;
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
+}
+
+.n3-floor-lit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+[data-spot='on'] > .n3-floor-spot {
+  opacity: 0.7;
+}
+
+@media (max-width: 1023px) {
+  .n3-floor,
+  .n3-floor-lit {
+    --n3-floor-area: radial-gradient(ellipse 90% 60% at 50% 75%, #000 20%, transparent 100%);
+  }
+}
+
+/* The orbits and construction lines dissolve toward the copy instead of running under it. */
+.n3-fade-edge {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 14%);
+}
+
+@media (max-width: 1023px) {
+  .n3-fade-edge {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* ---------- Intro ---------- */
+/* CSS, not motion, so it plays from the first paint instead of waiting for hydration. */
+.n3-enter {
+  animation: n3-enter 1100ms cubic-bezier(0.22, 1, 0.36, 1) 250ms backwards;
+}
+
+@keyframes n3-enter {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n3-enter {
+    animation: none;
+  }
+}
+
+/* ---------- Core motion: all of it slow, none of it on the same property as a script ---------- */
+@keyframes n3-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(var(--n3-float, 6) * -1px));
+  }
+}
+
+.n3-float {
+  animation: n3-float var(--n3-float-seconds, 6.5s) ease-in-out infinite alternate;
+}
+
+@keyframes n3-seam {
+  from {
+    opacity: 0.78;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.n3-seam-pulse {
+  animation: n3-seam 4.8s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n3-float,
+  .n3-seam-pulse {
+    animation: none;
+  }
+}
+
+/* ---------- Stage cards: the site's .glass, sized with the visual ---------- */
+.n3-stage-card {
+  position: relative;
+  border-radius: 1.2em;
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.n3-stage-card-lit {
+  border-color: rgb(184 242 92 / 0.6);
+  box-shadow:
+    0 18px 42px -16px rgb(184 242 92 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    inset 0 0 26px rgb(184 242 92 / 0.08);
+}
+
+.n3-stage-icon {
+  border: 1px solid rgb(184 242 92 / 0.28);
+  background: linear-gradient(135deg, rgb(184 242 92 / 0.22), rgb(184 242 92 / 0.06));
+}
+
+.n3-stage-light {
+  position: absolute;
+  top: -35%;
+  width: 60%;
+  height: 170%;
+  background: radial-gradient(closest-side, rgb(184 242 92 / 0.22), rgb(184 242 92 / 0));
+}
